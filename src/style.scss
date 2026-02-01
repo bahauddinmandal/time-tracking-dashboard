@@ -1,0 +1,262 @@
+$font-stack: "Rubik", sans-serif;
+
+// Colors
+$blue: hsl(246, 80%, 60%);
+$work: hsl(15, 100%, 70%);
+$play: hsl(195, 74%, 62%);
+$study: hsl(348, 100%, 68%);
+$exercise: hsl(145, 58%, 55%);
+$social: hsl(264, 64%, 52%);
+$self-care: hsl(43, 84%, 65%);
+
+$bg-main: hsl(226, 43%, 10%);
+$bg-card: hsl(235, 46%, 20%);
+$bg-card-hover: hsl(235, 46%, 30%);
+$text-muted: hsl(235, 45%, 61%);
+$text-light: hsl(236, 100%, 87%);
+$white: #fff;
+
+@mixin tablet {
+  @media (min-width: 35rem) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 60rem) {
+    @content;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: $font-stack;
+  background-color: $bg-main;
+  color: $white;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+
+  @include tablet {
+    padding: 5rem;
+  }
+}
+main {
+  width: 100%;
+  max-width: 69.375rem;
+}
+
+.dashboard {
+  display: grid;
+  gap: 1.875rem;
+  @include desktop {
+    grid-template-columns: 1fr 3fr;
+  }
+}
+.activity-card_container {
+  display: grid;
+  gap: clamp(1.5rem, 2vw, 1.875rem);
+  grid-template-columns: 1fr;
+
+  @include tablet {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desktop {
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+  }
+}
+
+.card-profile {
+  background-color: $bg-card;
+  border-radius: 0.9375rem;
+  display: flex;
+  flex-direction: column;
+
+  @include tablet {
+    flex-direction: row;
+  }
+
+  @include desktop {
+    flex-direction: column;
+  }
+
+  &__header {
+    background-color: $blue;
+    padding: clamp(1.5rem, 2.5vw, 2rem);
+    border-radius: 0.9375rem;
+    flex: 3;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+
+    @include desktop {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2.5rem;
+    }
+
+    img {
+      width: clamp(4rem, 5vw, 5rem);
+      height: clamp(4rem, 5vw, 5rem);
+      border: 3px solid $white;
+      border-radius: 50%;
+    }
+  }
+
+  &__text {
+    p {
+      font-size: 0.9375rem;
+      color: $text-light;
+      margin-bottom: 0.25rem;
+    }
+    h1 {
+      font-weight: 300;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+      line-height: 1.2;
+    }
+  }
+
+  &__nav {
+    padding: 1.5rem 2rem;
+    display: flex;
+    justify-content: space-between;
+
+    @include tablet {
+      flex: 2;
+      align-items: start;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    @include desktop {
+      flex: 1;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: $text-muted;
+      font-family: inherit;
+      font-size: 1.125rem;
+      cursor: pointer;
+      transition: color 0.3s;
+      text-align: left;
+
+      &:hover,
+      &.active {
+        color: $white;
+      }
+    }
+  }
+}
+
+.card-activity {
+  background-color: $bg-card;
+  border-radius: 0.9375rem;
+  overflow: hidden;
+  padding-top: 2.8125rem;
+
+  background-repeat: no-repeat;
+  background-position: top -5px right 15px;
+
+  &--work {
+    background-color: $work;
+    background-image: url("/images/icon-work.svg");
+  }
+  &--play {
+    background-color: $play;
+    background-image: url("/images/icon-play.svg");
+  }
+  &--study {
+    background-color: $study;
+    background-image: url("/images/icon-study.svg");
+  }
+  &--exercise {
+    background-color: $exercise;
+    background-image: url("/images/icon-exercise.svg");
+  }
+  &--social {
+    background-color: $social;
+    background-image: url("/images/icon-social.svg");
+  }
+  &--self-care {
+    background-color: $self-care;
+    background-image: url("/images/icon-self-care.svg");
+  }
+
+  &__info {
+    background-color: $bg-card;
+    border-radius: 0.9375rem;
+    padding: clamp(1.5rem, 2vw, 2rem);
+    height: 100%;
+    cursor: pointer;
+    transition: background-color 0.3s;
+
+    &:hover {
+      background-color: $bg-card-hover;
+    }
+  }
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+
+    h2 {
+      font-size: 1.125rem;
+      font-weight: 500;
+    }
+
+    button {
+      background: none;
+      border: none;
+      color: $text-muted;
+      font-family: inherit;
+      cursor: pointer;
+      filter: brightness(0.8);
+
+      &:hover {
+        filter: brightness(100);
+      }
+    }
+  }
+
+  &__stats {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  &__current {
+    font-weight: 300;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+  }
+
+  &__previous {
+    font-size: 0.9375rem;
+    color: $text-light;
+  }
+}
+
+footer {
+  margin-top: 2rem;
+  .attribution {
+    font-size: 0.6875rem;
+    text-align: center;
+  }
+  .attribution a {
+    color: hsl(228, 45%, 44%);
+  }
+}
